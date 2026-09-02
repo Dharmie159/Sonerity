@@ -1,0 +1,107 @@
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-onest), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* ── Design Tokens ── */
+:root {
+  /* Backgrounds */
+  --color-bg: #FCFCFF;
+  --color-accent-light: #F1F6FF;
+
+  /* Primary */
+  --color-primary: #5789EB;
+  --color-primary-alt: #5789ED;
+
+  /* CTA Gradient */
+  --color-cta-start: #6B98F1;
+  --color-cta-end: #5082E6;
+
+  /* Card Gradient */
+  --color-card-start: #F3F7FE;
+  --color-card-end: #D7E3FE;
+
+  /* Container Gradient */
+  --color-container-start: #F1F5FE;
+  --color-container-end: #CDDDFE;
+
+  /* Hero Radial Gradient */
+  --color-hero-center: #FFFFFF;
+  --color-hero-30: #F1F5FD;
+  --color-hero-53: #E4ECFC;
+  --color-hero-85: #B9D0FC;
+  --color-hero-edge: #8FB4FC;
+
+  /* Text */
+  --color-text-primary: #040509;
+  --color-text-brand: #0D0D12;
+  --color-text-body: #111F2C;
+  --color-text-secondary: #757B86;
+  --color-text-link: #6B98F1;
+  --color-white: #FFFFFF;
+
+  /* Spacing */
+  --container-max: 1200px;
+  --container-padding: clamp(20px, 5vw, 80px);
+  --section-gap: clamp(64px, 10vw, 120px);
+
+  /* Radius */
+  --radius-card: 24px;
+  --radius-pill: 100px;
+  --radius-container: 32px;
+  --radius-image: 12px;
+}
+
+/* ── Utility ── */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
