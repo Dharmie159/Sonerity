@@ -88,11 +88,7 @@ export default function WaitlistForm() {
             </h2>
 
             <p className={styles.subheadline}>
-              We are building Sonerity for teams working with
-              <br className={styles.mobileBr} />
-              {" "}speech and voice data at scale. Join the waitlist to
-              <br className={styles.mobileBr} />
-              {" "}be among the first to use it
+              We are building Sonerity for teams working with speech and voice data at scale. Join the waitlist to be among the first to use it
             </p>
 
             <form onSubmit={handleSubmit} className={styles.form} noValidate>

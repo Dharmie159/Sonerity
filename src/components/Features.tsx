@@ -30,7 +30,7 @@ export default function Features() {
       transformOrigin: "bottom center",
     });
 
-    // 2. The Pinned Stack Timeline - responsive scroll distance (shorter on mobile)
+    // 2. The Pinned Stack Timeline - responsive scroll distance
     const isMobile = window.innerWidth <= 768;
     const scrollDistance = isMobile ? "+=220%" : "+=480%";
 
@@ -64,25 +64,8 @@ export default function Features() {
       }
     });
 
-    // 4. Reading pause (duration of 1 beat)
-    tl.to({}, { duration: 1 });
-
-    // 5. Parallax Exit: Push down & fade out as waitlist section overtakes
-    let exitTween: gsap.core.Tween | undefined;
-    const waitlistEl = document.getElementById("waitlist");
-    if (waitlistEl && pinInnerRef.current) {
-      exitTween = gsap.to(pinInnerRef.current, {
-        y: "30vh",
-        opacity: 0,
-        ease: "none",
-        scrollTrigger: {
-          trigger: waitlistEl,
-          start: "top bottom",
-          end: "top top",
-          scrub: true,
-        },
-      });
-    }
+    // 4. Clean Reading pause: card stays fully rested without bouncing up/down
+    tl.to({}, { duration: 0.8 });
 
     const timer = setTimeout(() => {
       ScrollTrigger.refresh();
@@ -91,7 +74,6 @@ export default function Features() {
     return () => {
       clearTimeout(timer);
       tl.kill();
-      if (exitTween) exitTween.kill();
       ScrollTrigger.getAll().forEach((st) => {
         if (st.trigger === pinWrapperRef.current) st.kill();
       });
@@ -101,7 +83,7 @@ export default function Features() {
   return (
     <div className={styles.pinWrapper} ref={pinWrapperRef}>
       <div className={styles.pinInner} ref={pinInnerRef}>
-        {/* 2. The Text Behind the Cards - Stays dead center of page with Onest Medium */}
+        {/* 2. The Text Behind the Cards */}
         <div className={styles.centeredText}>
           <h1 className={styles.heading}>
             Make Audio QA
@@ -109,13 +91,7 @@ export default function Features() {
             Less Manual
           </h1>
           <p className={styles.subheading}>
-            Sonerity brings the parts of audio quality assurance
-            <br className={styles.desktopBr} />
-            {" "}that can be automated into the same workflow where
-            <br className={styles.desktopBr} />
-            {" "}your team reviews the recordings that still need
-            <br className={styles.desktopBr} />
-            {" "}human judgement.
+            Sonerity brings the parts of audio quality assurance that can be automated into the same workflow where your team reviews the recordings that still need human judgement.
           </p>
         </div>
 

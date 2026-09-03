@@ -1,14 +1,12 @@
-/* 1. The Pinned Wrapper */
+/* 1. The Pinned Wrapper - NO overflow: hidden so cards are never clipped flat at bottom */
 .pinWrapper {
   height: 100vh;
-  height: 100dvh;
   width: 100vw;
   position: relative;
   background-color: #FFFFFF;
-  overflow: hidden;
 }
 
-/* The inner container that we animate for the parallax exit */
+/* The inner container that holds the content */
 .pinInner {
   height: 100%;
   width: 100%;
@@ -33,7 +31,7 @@
 
 .heading {
   font-family: var(--font-onest), sans-serif;
-  font-size: clamp(3.2rem, 6.6vw, 5.2rem);
+  font-size: clamp(3.4rem, 6.8vw, 5.2rem);
   letter-spacing: -0.04em;
   line-height: 1.05;
   color: #040509;
@@ -45,14 +43,11 @@
   font-family: var(--font-onest), sans-serif;
   font-size: clamp(0.95rem, 1.7vw, 1.2rem);
   color: #111F2C;
-  max-width: 780px;
+  max-width: 760px;
   margin: 0 auto;
   line-height: 1.55;
   font-weight: 500; /* Onest Medium */
-}
-
-.desktopBr {
-  display: inline;
+  text-wrap: balance;
 }
 
 /* 3. The 3D Cards Container */
@@ -102,36 +97,33 @@
   will-change: opacity;
 }
 
-/* ── Mobile View Overhaul (Screens ≤ 640px) ── */
+/* ── Mobile View (Screens ≤ 640px) ── */
 @media (max-width: 640px) {
-  .desktopBr {
-    display: none;
-  }
-
   .centeredText {
     padding: 0 16px;
     width: 100%;
     max-width: 360px;
   }
 
-  /* Increased card size by 10% from 295px to 335px to eliminate unwanted empty vertical space */
+  /* 10% larger card on mobile so it commands the viewport without vertical void */
   .cardsContainer {
-    width: 90vw;
-    max-width: 335px;
+    width: 88vw;
+    max-width: 330px;
     aspect-ratio: 1 / 1;
   }
 
-  /* Headline sized bigger so it reaches the edge of the body copy under it */
+  /* Headline sized so it reaches the edge of body copy */
   .heading {
-    font-size: clamp(2.2rem, 8.8vw, 2.85rem);
+    font-size: clamp(28px, 8.5vw, 36px);
     line-height: 1.08;
     letter-spacing: -0.035em;
     margin-bottom: 14px;
   }
 
   .subheading {
-    font-size: 0.88rem;
-    line-height: 1.45;
-    max-width: 330px;
+    font-size: 13.5px;
+    line-height: 1.48;
+    max-width: 320px;
+    text-wrap: balance;
   }
 }
