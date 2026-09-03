@@ -36,13 +36,13 @@
 
 .headline {
   font-family: var(--font-onest), sans-serif;
-  font-size: clamp(32px, 5.2vw, 56px);
-  font-weight: 700;
-  line-height: 1.15;
+  font-size: clamp(32px, 5.6vw, 68px);
+  font-weight: 500; /* Onest Medium */
+  line-height: 1.12;
   letter-spacing: -0.035em;
   color: var(--color-text-primary);
-  margin-bottom: clamp(14px, 2.2vw, 22px);
-  max-width: 800px;
+  margin-bottom: clamp(16px, 2.2vw, 24px);
+  max-width: 880px;
 }
 
 .subheadline {

@@ -39,7 +39,7 @@
   letter-spacing: -0.035em;
   line-height: 1.1;
   color: #040509;
-  font-weight: 700;
+  font-weight: 500; /* Onest Medium */
   margin-bottom: 24px;
 }
 
@@ -182,7 +182,7 @@
 .successHeading {
   font-family: var(--font-onest), sans-serif;
   font-size: clamp(28px, 4vw, 40px);
-  font-weight: 700;
+  font-weight: 500; /* Onest Medium */
   color: #040509;
   margin-bottom: 12px;
 }
