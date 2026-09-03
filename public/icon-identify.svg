@@ -1,0 +1,10 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Soft circular badge background -->
+  <rect width="40" height="40" rx="12" fill="#EBF2FE" />
+  <!-- Magnifying glass lens / detector (Identify) -->
+  <circle cx="18" cy="18" r="7.5" stroke="#5789EB" stroke-width="2.5" />
+  <!-- Center focal / alert dot -->
+  <circle cx="18" cy="18" r="2.2" fill="#3B72DE" />
+  <!-- Glass handle -->
+  <path d="M23.5 23.5L29 29" stroke="#5789EB" stroke-width="2.5" stroke-linecap="round" />
+</svg>

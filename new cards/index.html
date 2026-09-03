@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonerity — Process Large-Scale Audio Datasets Faster</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background-color: #FFFFFF;
+      font-family: 'Onest', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+      color: #040509;
+    }
+
+    /* Spacer representing the preceding Hero section */
+    .spacer {
+      height: 50vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(ellipse 90% 75% at 50% 0%, #FFFFFF 0%, #FFFFFF 40%, #F3F7FE 58%, #E5EFFD 75%, #B7D2FC 90%, #8FB4FC 100%);
+      padding: 20px;
+    }
+
+    .spacer h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #5789EB;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .spacer p {
+      font-size: 0.95rem;
+      color: #494F5E;
+    }
+
+    /* 1. The Pinned Wrapper */
+    .pin-wrapper {
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+      background-color: #FFFFFF;
+    }
+
+    /* The inner container that we animate for the parallax exit */
+    .pin-inner {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* 2. The Text Behind the Cards: STAYS DEAD CENTER OF PAGE */
+    .centered-text {
+      position: absolute;
+      text-align: center;
+      z-index: 1; 
+      width: 100%;
+      padding: 0 clamp(20px, 5vw, 40px);
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .centered-text h1 {
+      font-family: 'Onest', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: #000000;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .centered-text p {
+      font-family: 'Onest', sans-serif;
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      color: #111F2C;
+      max-width: 780px;
+      margin: 0 auto;
+      line-height: 1.55;
+    }
+
+    .desktop-br {
+      display: inline;
+    }
+
+    /* 3. The 3D Cards Container: Centered in pin-inner */
+    .cards-container {
+      position: relative;
+      z-index: 2; 
+      width: 90%;
+      max-width: 480px; 
+      aspect-ratio: 1 / 1; 
+      perspective: 2500px; 
+    }
+
+    .card {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border-radius: 28px;
+      box-shadow: 0 20px 60px rgba(87, 137, 235, 0.22), 0 4px 16px rgba(0, 0, 0, 0.06); 
+      transform-origin: bottom center; 
+      will-change: transform;
+      overflow: hidden; 
+      background: #FFFFFF;
+    }
+
+    .card-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* The Smooth Dimming Overlay */
+    .dim-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #0D1B38;
+      border-radius: 28px;
+      opacity: 0; 
+      z-index: 5;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    /* 4. The Continuation Section: Sonerity Waitlist */
+    .waitlist-section {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #F1F5FE 0%, #CDDDFE 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 24px;
+      position: relative;
+      z-index: 10; 
+      border-top-left-radius: 40px; 
+      border-top-right-radius: 40px;
+      box-shadow: 0 -20px 50px rgba(87, 137, 235, 0.1); 
+      text-align: center;
+    }
+
+    .waitlist-container {
+      max-width: 680px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .waitlist-section h2 {
+      font-size: clamp(2rem, 4.4vw, 3.4rem);
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      color: #040509;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .waitlist-section p {
+      font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+      color: #040509;
+      line-height: 1.55;
+      opacity: 0.9;
+      margin-bottom: 40px;
+      max-width: 580px;
+    }
+
+    .input-bar {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      background: #FFFFFF;
+      border-radius: 100px;
+      padding: 7px 7px 7px 24px;
+      box-shadow: 0 16px 45px rgba(87, 137, 235, 0.2), 0 2px 8px rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .input-bar:focus-within {
+      box-shadow: 0 18px 50px rgba(87, 137, 235, 0.3), 0 0 0 3px rgba(87, 137, 235, 0.2);
+    }
+
+    .email-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: clamp(14px, 1.6vw, 16px);
+      color: #040509;
+      padding: 8px 12px 8px 0;
+      background: transparent;
+    }
+
+    .email-input::placeholder {
+      color: #757B86;
+      opacity: 0.85;
+    }
+
+    .submit-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      background: linear-gradient(135deg, #6B98F1 0%, #5082E6 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: clamp(14px, 1.5vw, 15.5px);
+      font-weight: 600;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(87, 137, 235, 0.4);
+      white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(87, 137, 235, 0.5);
+      filter: brightness(1.03);
+    }
+
+    @media (max-width: 640px) {
+      .desktop-br {
+        display: none;
+      }
+      .cards-container {
+        max-width: 330px;
+      }
+      .centered-text h1 {
+        font-size: clamp(2rem, 8vw, 2.8rem);
+      }
+      .centered-text p {
+        font-size: 0.95rem;
+      }
+      .input-bar {
+        padding: 5px 5px 5px 18px;
+      }
+      .submit-button {
+        padding: 11px 20px;
+        font-size: 13.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll space before the cards section -->
+  <div class="spacer">
+    <h3>Scroll down to experience the feature cards</h3>
+    <p>↓</p>
+  </div> 
+
+  <div class="pin-wrapper">
+    <div class="pin-inner">
+      
+      <!-- Text stays dead center of the page matching background and text.svg -->
+      <div class="centered-text">
+        <h1>Make Audio QA<br>Less Manual</h1>
+        <p>Sonerity brings the parts of audio quality assurance that can be<br class="desktop-br">automated into the same workflow where your team reviews the<br class="desktop-br">recordings that still need human judgement.</p>
+      </div>
+
+      <!-- 3D Cards Stack Container in dead center -->
+      <div class="cards-container">
+        
+        <!-- Card 1: Analyse -->
+        <div class="card" id="card-1">
+          <div class="dim-overlay"></div>
+          <img src="card 1 - analyze.svg" alt="01 Analyse" class="card-svg" />
+        </div>
+        
+        <!-- Card 2: Identify -->
+        <div class="card" id="card-2">
+          <div class="dim-overlay"></div>
+          <img src="card 2 - identify.svg" alt="02 Identify" class="card-svg" />
+        </div>
+        
+        <!-- Card 3: Review -->
+        <div class="card" id="card-3">
+          <div class="dim-overlay"></div>
+          <img src="card 3 - review.svg" alt="03 Review" class="card-svg" />
+        </div>
+        
+        <!-- Card 4: Manage -->
+        <div class="card" id="card-4">
+          <div class="dim-overlay"></div>
+          <img src="card 4 - manage.svg" alt="04 Manage" class="card-svg" />
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- The Continuation Section: Sonerity Waitlist that overtakes the stack -->
+  <section class="waitlist-section" id="waitlist">
+    <div class="waitlist-container">
+      <h2>Audio QA shouldn’t<br>slow down your dataset</h2>
+      <p>We are building Sonerity for teams working with speech and voice data at scale. Join the waitlist to be among the first to use it.</p>
+      
+      <form class="input-bar" onsubmit="event.preventDefault(); alert('Joined waitlist successfully!');">
+        <input type="email" placeholder="Your email address" class="email-input" required />
+        <button type="submit" class="submit-button">
+          <span>Join the waitlist</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+    const cards = gsap.utils.toArray('.card');
+    
+    // 1. Initial 3D State: start below viewport with 60deg 3D tilt
+    gsap.set(cards, { y: window.innerHeight, rotationX: 60, transformOrigin: "bottom center" });
+
+    // 2. The Pinned Stack Timeline
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".pin-wrapper",
+        start: "top top", 
+        // 5 equal beats: 4 cards + 1 reading pause
+        end: "+=500%", 
+        scrub: 1,      
+        pin: true,     
+      }
+    });
+
+    // 3. The Stacking Math
+    cards.forEach((card, index) => {
+      tl.to(card, { y: 0, rotationX: 0, ease: "none" }, index); 
+      for (let i = 0; i < index; i++) {
+        const depth = index - i;
+        const previousCard = cards[i];
+        const previousOverlay = previousCard.querySelector('.dim-overlay');
+
+        tl.to(previousCard, { scale: 1 - (0.05 * depth), y: -(36 * depth), ease: "none" }, index); 
+        tl.to(previousOverlay, { opacity: 0.15 * depth, ease: "none" }, index);
+      }
+    });
+
+    // 4. THE READING PAUSE
+    tl.to({}, { duration: 1 }); 
+
+    // 5. THE PARALLAX EXIT
+    // Pushes the cards down and fades out while the Sonerity waitlist section smoothly overtakes it
+    gsap.to('.pin-inner', {
+      y: "30vh",     
+      opacity: 0,    
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".waitlist-section",
+        start: "top bottom", 
+        end: "top top",      
+        scrub: true          
+      }
+    });
+  </script>
+</body>
+</html>

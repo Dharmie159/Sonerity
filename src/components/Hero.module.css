@@ -113,7 +113,11 @@
   background: linear-gradient(180deg, rgba(241, 245, 254, 0.95) 0%, rgba(205, 221, 254, 0.95) 100%);
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-bottom: none;
-  box-shadow: 0 16px 40px rgba(87, 137, 235, 0.12);
+  /* 3-tier rich layered shadow on desktop */
+  box-shadow:
+    0 2px 8px rgba(87, 137, 235, 0.08),
+    0 16px 40px rgba(87, 137, 235, 0.12),
+    0 40px 80px rgba(87, 137, 235, 0.08);
 }
 
 .cropFrameInner {
@@ -137,4 +141,39 @@
   display: block;
   object-fit: cover;
   object-position: top center;
+}
+
+/* ── Mobile-Specific Overhaul (screens ≤ 480px) ── */
+@media (max-width: 480px) {
+  .heroCanvas {
+    /* Accounts for taller navbar + ensures breathing room so headline never touches navbar */
+    padding-top: 100px;
+  }
+
+  .headline {
+    font-size: 26px;
+    line-height: 1.18;
+    margin-bottom: 12px;
+  }
+
+  .subheadline {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  .ctaWrapper {
+    margin-bottom: 32px;
+  }
+
+  .ctaButton {
+    padding: 12px 26px;
+    font-size: 14px;
+  }
+
+  .cropViewport {
+    /* On mobile, ensures the overflow clip actually crops ~50% of the image height */
+    height: 55vw;
+    max-height: 240px;
+  }
 }

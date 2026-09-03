@@ -1,0 +1,10 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Soft circular badge background -->
+  <rect width="40" height="40" rx="12" fill="#EBF2FE" />
+  <!-- Waveform / Spectrum bars (Analyse) -->
+  <rect x="10" y="18" width="3" height="6" rx="1.5" fill="#5789EB" />
+  <rect x="15" y="13" width="3" height="15" rx="1.5" fill="#5789EB" />
+  <rect x="20" y="9" width="3" height="22" rx="1.5" fill="#3B72DE" />
+  <rect x="25" y="15" width="3" height="11" rx="1.5" fill="#5789EB" />
+  <rect x="30" y="19" width="3" height="4" rx="1.5" fill="#5789EB" />
+</svg>

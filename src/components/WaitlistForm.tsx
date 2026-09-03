@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import styles from "./WaitlistForm.module.css";
 
 export default function WaitlistForm() {
@@ -9,6 +10,8 @@ export default function WaitlistForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+
+  const contentReveal = useScrollReveal<HTMLDivElement>({ threshold: 0.15 });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -72,7 +75,10 @@ export default function WaitlistForm() {
             </p>
           </div>
         ) : (
-          <div className={styles.formContainer}>
+          <div
+            ref={contentReveal.ref}
+            className={`${styles.formContainer} reveal ${contentReveal.isVisible ? "visible" : ""}`}
+          >
             <h2 className={styles.heading}>
               Audio QA shouldn’t
               <br />

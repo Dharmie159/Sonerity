@@ -1,65 +1,142 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./Features.module.css";
 
-interface FeatureCardData {
-  title: string;
-  description: React.ReactNode;
-}
-
-const features: FeatureCardData[] = [
-  {
-    title: "Analyse",
-    description: (
-      <>
-        Automatically compute key audio quality metrics (
-        <strong>SNR, noise floor, speech levels, and more</strong>) and detect
-        duplicate files in the background.
-      </>
-    ),
-  },
-  {
-    title: "Identify",
-    description:
-      "Surface recordings that violate quality thresholds or require attention without listening to every file blindly.",
-  },
-  {
-    title: "Review",
-    description:
-      "Listen to recordings, evaluate noise, assign verdicts, and log notes with fast keyboard shortcuts and instant autosave.",
-  },
-  {
-    title: "Manage",
-    description:
-      "Keep your entire dataset QA organised in one local place, from spreadsheet ingestion to structured Excel exports.",
-  },
+const cardData = [
+  { id: "card-1", src: "/card-1-analyze.svg", alt: "01 Analyse" },
+  { id: "card-2", src: "/card-2-identify.svg", alt: "02 Identify" },
+  { id: "card-3", src: "/card-3-review.svg", alt: "03 Review" },
+  { id: "card-4", src: "/card-4-manage.svg", alt: "04 Manage" },
 ];
 
 export default function Features() {
+  const pinWrapperRef = useRef<HTMLDivElement>(null);
+  const pinInnerRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
+    if (!pinWrapperRef.current || cards.length === 0) return;
+
+    // 1. Initial 3D State: start below viewport with 60deg tilt
+    gsap.set(cards, {
+      y: window.innerHeight,
+      rotationX: 60,
+      transformOrigin: "bottom center",
+    });
+
+    // 2. The Pinned Stack Timeline
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: pinWrapperRef.current,
+        start: "top top",
+        end: "+=500%",
+        scrub: 1,
+        pin: true,
+      },
+    });
+
+    // 3. Stacking Math: exactly matching HTML reference
+    cards.forEach((card, index) => {
+      tl.to(card, { y: 0, rotationX: 0, ease: "none" }, index);
+      for (let i = 0; i < index; i++) {
+        const depth = index - i;
+        const previousCard = cards[i];
+        if (!previousCard) continue;
+        const previousOverlay = previousCard.querySelector(`.${styles.dimOverlay}`);
+
+        tl.to(
+          previousCard,
+          { scale: 1 - 0.05 * depth, y: -(36 * depth), ease: "none" },
+          index
+        );
+        if (previousOverlay) {
+          tl.to(previousOverlay, { opacity: 0.15 * depth, ease: "none" }, index);
+        }
+      }
+    });
+
+    // 4. Reading pause (duration of 1 beat)
+    tl.to({}, { duration: 1 });
+
+    // 5. Parallax Exit: Push down & fade out as waitlist section overtakes
+    let exitTween: gsap.core.Tween | undefined;
+    const waitlistEl = document.getElementById("waitlist");
+    if (waitlistEl && pinInnerRef.current) {
+      exitTween = gsap.to(pinInnerRef.current, {
+        y: "30vh",
+        opacity: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: waitlistEl,
+          start: "top bottom",
+          end: "top top",
+          scrub: true,
+        },
+      });
+    }
+
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 150);
+
+    return () => {
+      clearTimeout(timer);
+      tl.kill();
+      if (exitTween) exitTween.kill();
+      ScrollTrigger.getAll().forEach((st) => {
+        if (st.trigger === pinWrapperRef.current) st.kill();
+      });
+    };
+  }, []);
+
   return (
-    <section className={styles.featuresSection} aria-labelledby="features-heading">
-      <div className={styles.container}>
-        <div className={styles.header}>
-          <h2 id="features-heading" className={styles.heading}>
-            Make Audio QA Less Manual
-          </h2>
+    <div className={styles.pinWrapper} ref={pinWrapperRef}>
+      <div className={styles.pinInner} ref={pinInnerRef}>
+        {/* 2. The Text Behind the Cards - Stays dead center of page with Onest Medium */}
+        <div className={styles.centeredText}>
+          <h1 className={styles.heading}>
+            Make Audio QA
+            <br />
+            Less Manual
+          </h1>
           <p className={styles.subheading}>
-            Sonerity brings the parts of audio quality assurance that can be
-            automated into the same workflow where your team reviews the
-            recordings that still need human judgement.
+            Sonerity brings the parts of audio quality assurance
+            <br />
+            that can be automated into the same workflow where
+            <br />
+            your team reviews the recordings that still need
+            <br />
+            human judgement.
           </p>
         </div>
 
-        <div className={styles.cardsWrapper}>
-          <div className={styles.cardsGrid} role="region" aria-label="Feature cards">
-            {features.map((feature) => (
-              <div key={feature.title} className={styles.card}>
-                <h3 className={styles.cardTitle}>{feature.title}</h3>
-                <p className={styles.cardDescription}>{feature.description}</p>
-              </div>
-            ))}
-          </div>
+        {/* 3. The 3D Cards Container in center - Bolder 520px size */}
+        <div className={styles.cardsContainer}>
+          {cardData.map((item, index) => (
+            <div
+              key={item.id}
+              id={item.id}
+              className={styles.card}
+              ref={(el) => {
+                cardsRef.current[index] = el;
+              }}
+            >
+              <div className={styles.dimOverlay} />
+              <img
+                src={item.src}
+                alt={item.alt}
+                className={styles.cardSvg}
+              />
+            </div>
+          ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }

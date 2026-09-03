@@ -1,125 +1,110 @@
-.featuresSection {
-  width: 100%;
-  padding-top: clamp(70px, 10vw, 120px);
-  padding-bottom: clamp(70px, 10vw, 130px);
+/* 1. The Pinned Wrapper */
+.pinWrapper {
+  height: 100vh;
+  width: 100vw;
+  position: relative;
   background-color: #FFFFFF;
+  overflow: hidden;
 }
 
-.container {
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: 0 clamp(16px, 4vw, 40px);
+/* The inner container that we animate for the parallax exit */
+.pinInner {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
 }
 
-.header {
+/* 2. The Text Behind the Cards: DEAD CENTER OF PAGE */
+.centeredText {
+  position: absolute;
   text-align: center;
-  max-width: 720px;
-  margin: 0 auto clamp(40px, 6vw, 64px);
+  z-index: 1;
+  width: 100%;
+  padding: 0 clamp(20px, 5vw, 40px);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .heading {
   font-family: var(--font-onest), sans-serif;
-  font-size: clamp(28px, 4.2vw, 44px);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-  color: var(--color-text-primary);
-  margin-bottom: clamp(14px, 2vw, 20px);
+  font-size: clamp(3rem, 6.5vw, 5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+  color: #040509;
+  margin-bottom: 24px;
+  font-weight: 500; /* Onest Medium */
 }
 
 .subheading {
   font-family: var(--font-onest), sans-serif;
-  font-size: clamp(15px, 1.8vw, 17px);
-  font-weight: 400;
-  line-height: 1.55;
-  letter-spacing: -0.01em;
-  color: var(--color-text-primary);
-  opacity: 0.85;
-}
-
-.cardsWrapper {
-  position: relative;
-  width: 100%;
-}
-
-.cardsGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: clamp(18px, 2.5vw, 28px);
-  width: 100%;
-  max-width: 960px;
+  font-size: clamp(1rem, 1.8vw, 1.28rem);
+  color: #111F2C;
+  max-width: 820px;
   margin: 0 auto;
+  line-height: 1.55;
+  font-weight: 500; /* Onest Medium */
+}
+
+/* 3. The 3D Cards Container: Bolder, screen-commanding size */
+.cardsContainer {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 520px;
+  aspect-ratio: 1 / 1;
+  perspective: 2500px;
 }
 
 .card {
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(180deg, #F3F7FE 0%, #D7E3FE 100%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: clamp(20px, 2.8vw, 28px);
-  padding: clamp(28px, 4vw, 40px);
-  box-shadow: 0 4px 20px rgba(87, 137, 235, 0.08), 0 1px 3px rgba(0, 0, 0, 0.02);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #FFFFFF;
+  border-radius: 28px;
+  /* Ambient blue blend shadow exactly matching the HTML prototype */
+  box-shadow: 0 24px 70px rgba(87, 137, 235, 0.28), 0 4px 16px rgba(0, 0, 0, 0.04);
+  transform-origin: bottom center;
+  will-change: transform;
+  overflow: hidden;
 }
 
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(87, 137, 235, 0.16), 0 2px 6px rgba(0, 0, 0, 0.04);
+.cardSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
 }
 
-.cardTitle {
-  font-family: var(--font-onest), sans-serif;
-  font-size: clamp(22px, 2.6vw, 28px);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: var(--color-text-primary);
-  margin-bottom: clamp(12px, 1.8vw, 18px);
+/* Smooth Dimming Overlay: #0D1B38 preserves the rich blue gradient instead of dirty grey */
+.dimOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #0D1B38;
+  border-radius: 28px;
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+  will-change: opacity;
 }
 
-.cardDescription {
-  font-family: var(--font-onest), sans-serif;
-  font-size: clamp(14px, 1.6vw, 15.5px);
-  font-weight: 400;
-  line-height: 1.55;
-  letter-spacing: -0.01em;
-  color: var(--color-text-body);
-}
-
-.cardDescription strong {
-  font-weight: 700;
-  color: var(--color-text-primary);
-}
-
-/* ── Mobile Horizontal Scroll Carousel ── */
-@media (max-width: 767px) {
-  .cardsWrapper {
-    margin-left: calc(-1 * clamp(16px, 4vw, 40px));
-    margin-right: calc(-1 * clamp(16px, 4vw, 40px));
-    width: calc(100% + 2 * clamp(16px, 4vw, 40px));
-    overflow: hidden;
+@media (max-width: 640px) {
+  .cardsContainer {
+    max-width: 330px;
   }
-
-  .cardsGrid {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    gap: 16px;
-    padding: 8px clamp(16px, 4vw, 40px) 24px clamp(16px, 4vw, 40px);
-    width: 100%;
-    scrollbar-width: none;
+  .heading {
+    font-size: clamp(2rem, 8vw, 2.8rem);
   }
-
-  .cardsGrid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .card {
-    flex: 0 0 clamp(270px, 75vw, 320px);
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+  .subheading {
+    font-size: 0.95rem;
   }
 }
