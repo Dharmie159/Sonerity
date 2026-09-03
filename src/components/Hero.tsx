@@ -15,10 +15,10 @@ export default function Hero() {
     e.preventDefault();
     const waitlistEl = document.getElementById("waitlist");
     if (waitlistEl) {
-      waitlistEl.scrollIntoView({ behavior: "smooth" });
+      waitlistEl.scrollIntoView({ behavior: "auto" });
       const input = waitlistEl.querySelector<HTMLInputElement>("input[type='email']");
       if (input) {
-        input.focus();
+        input.focus({ preventScroll: true });
       }
     }
   };
