@@ -15,11 +15,12 @@ export default function Hero() {
     e.preventDefault();
     const waitlistEl = document.getElementById("waitlist");
     if (waitlistEl) {
-      waitlistEl.scrollIntoView({ behavior: "auto" });
-      const input = waitlistEl.querySelector<HTMLInputElement>("input[type='email']");
-      if (input) {
-        input.focus({ preventScroll: true });
-      }
+      const top = waitlistEl.getBoundingClientRect().top + window.pageYOffset;
+      window.scrollTo({ top, behavior: "instant" });
+      setTimeout(() => {
+        const input = waitlistEl.querySelector<HTMLInputElement>("input[type='email']");
+        input?.focus({ preventScroll: true });
+      }, 60);
     }
   };
 
@@ -32,8 +33,8 @@ export default function Hero() {
             className={`${styles.headline} reveal ${headlineReveal.isVisible ? "visible" : ""}`}
           >
             Process Large-Scale
-            <br />
-            Audio Datasets Faster
+            <br className={styles.desktopBr} />
+            {" "}Audio Datasets Faster
           </h1>
 
           <p

@@ -81,16 +81,16 @@ export default function WaitlistForm() {
           >
             <h2 className={styles.heading}>
               Audio QA shouldn’t
-              <br />
-              slow down your dataset
+              <br className={styles.desktopBr} />
+              {" "}slow down your dataset
             </h2>
 
             <p className={styles.subheadline}>
               We are building Sonerity for teams working with speech
-              <br />
-              and voice data at scale. Join the waitlist to be
-              <br />
-              among the first to use it
+              <br className={styles.desktopBr} />
+              {" "}and voice data at scale. Join the waitlist to be
+              <br className={styles.desktopBr} />
+              {" "}among the first to use it
             </p>
 
             <form onSubmit={handleSubmit} className={styles.form} noValidate>

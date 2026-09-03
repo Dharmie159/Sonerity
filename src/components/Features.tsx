@@ -30,12 +30,15 @@ export default function Features() {
       transformOrigin: "bottom center",
     });
 
-    // 2. The Pinned Stack Timeline
+    // 2. The Pinned Stack Timeline - responsive scroll distance (shorter on mobile)
+    const isMobile = window.innerWidth <= 768;
+    const scrollDistance = isMobile ? "+=220%" : "+=480%";
+
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: pinWrapperRef.current,
         start: "top top",
-        end: "+=500%",
+        end: scrollDistance,
         scrub: 1,
         pin: true,
       },
@@ -107,16 +110,16 @@ export default function Features() {
           </h1>
           <p className={styles.subheading}>
             Sonerity brings the parts of audio quality assurance
-            <br />
-            that can be automated into the same workflow where
-            <br />
-            your team reviews the recordings that still need
-            <br />
-            human judgement.
+            <br className={styles.desktopBr} />
+            {" "}that can be automated into the same workflow where
+            <br className={styles.desktopBr} />
+            {" "}your team reviews the recordings that still need
+            <br className={styles.desktopBr} />
+            {" "}human judgement.
           </p>
         </div>
 
-        {/* 3. The 3D Cards Container in center - Bolder 520px size */}
+        {/* 3. The 3D Cards Container in center */}
         <div className={styles.cardsContainer}>
           {cardData.map((item, index) => (
             <div

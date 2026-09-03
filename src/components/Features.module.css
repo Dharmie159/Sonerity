@@ -32,7 +32,7 @@
 
 .heading {
   font-family: var(--font-onest), sans-serif;
-  font-size: clamp(3rem, 6.5vw, 5rem);
+  font-size: clamp(2.85rem, 6.1vw, 4.75rem);
   letter-spacing: -0.04em;
   line-height: 1.06;
   color: #040509;
@@ -42,7 +42,7 @@
 
 .subheading {
   font-family: var(--font-onest), sans-serif;
-  font-size: clamp(1rem, 1.8vw, 1.28rem);
+  font-size: clamp(0.95rem, 1.7vw, 1.2rem);
   color: #111F2C;
   max-width: 820px;
   margin: 0 auto;
@@ -50,12 +50,16 @@
   font-weight: 500; /* Onest Medium */
 }
 
-/* 3. The 3D Cards Container: Bolder, screen-commanding size */
+.desktopBr {
+  display: inline;
+}
+
+/* 3. The 3D Cards Container: Reduced by 5% on desktop */
 .cardsContainer {
   position: relative;
   z-index: 2;
   width: 90%;
-  max-width: 520px;
+  max-width: 494px;
   aspect-ratio: 1 / 1;
   perspective: 2500px;
 }
@@ -97,14 +101,27 @@
   will-change: opacity;
 }
 
+/* ── Mobile View Overhaul (Screens ≤ 640px) ── */
 @media (max-width: 640px) {
+  .desktopBr {
+    display: none;
+  }
+
   .cardsContainer {
-    max-width: 330px;
+    width: 82vw;
+    max-width: 295px;
+    aspect-ratio: 1 / 1;
   }
+
   .heading {
-    font-size: clamp(2rem, 8vw, 2.8rem);
+    font-size: clamp(1.65rem, 6.5vw, 2.2rem);
+    line-height: 1.15;
+    margin-bottom: 12px;
   }
+
   .subheading {
-    font-size: 0.95rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    max-width: 310px;
   }
 }

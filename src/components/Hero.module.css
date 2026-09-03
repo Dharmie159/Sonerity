@@ -143,37 +143,49 @@
   object-position: top center;
 }
 
+.desktopBr {
+  display: inline;
+}
+
 /* ── Mobile-Specific Overhaul (screens ≤ 480px) ── */
 @media (max-width: 480px) {
+  .desktopBr {
+    display: none;
+  }
+
   .heroCanvas {
     /* Accounts for taller navbar + ensures breathing room so headline never touches navbar */
     padding-top: 100px;
   }
 
   .headline {
-    font-size: 26px;
-    line-height: 1.18;
-    margin-bottom: 12px;
+    font-size: 34px;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    font-weight: 500;
+    margin-bottom: 14px;
   }
 
   .subheadline {
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.5;
-    margin-bottom: 24px;
+    color: #4A5568;
+    max-width: 325px;
+    margin: 0 auto 24px;
   }
 
   .ctaWrapper {
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
 
   .ctaButton {
-    padding: 12px 26px;
-    font-size: 14px;
+    padding: 12px 28px;
+    font-size: 14.5px;
   }
 
   .cropViewport {
-    /* On mobile, ensures the overflow clip actually crops ~50% of the image height */
-    height: 55vw;
-    max-height: 240px;
+    /* Exact ~50% crop of the image height on mobile */
+    height: 140px;
+    overflow: hidden;
   }
 }
