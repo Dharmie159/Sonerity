@@ -15,12 +15,11 @@ export default function Hero() {
     e.preventDefault();
     const waitlistEl = document.getElementById("waitlist");
     if (waitlistEl) {
-      const top = waitlistEl.getBoundingClientRect().top + window.pageYOffset;
-      window.scrollTo({ top, behavior: "instant" });
+      waitlistEl.scrollIntoView({ behavior: "smooth" });
       setTimeout(() => {
         const input = waitlistEl.querySelector<HTMLInputElement>("input[type='email']");
         input?.focus({ preventScroll: true });
-      }, 60);
+      }, 700);
     }
   };
 

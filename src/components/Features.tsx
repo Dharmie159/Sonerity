@@ -30,15 +30,12 @@ export default function Features() {
       transformOrigin: "bottom center",
     });
 
-    // 2. The Pinned Stack Timeline - responsive scroll distance
-    const isMobile = window.innerWidth <= 768;
-    const scrollDistance = isMobile ? "+=220%" : "+=480%";
-
+    // 2. The Pinned Stack Timeline - 5 equal beats (4 cards + 1 reading pause)
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: pinWrapperRef.current,
         start: "top top",
-        end: scrollDistance,
+        end: "+=500%",
         scrub: 1,
         pin: true,
       },
@@ -64,8 +61,26 @@ export default function Features() {
       }
     });
 
-    // 4. Clean Reading pause: card stays fully rested without bouncing up/down
-    tl.to({}, { duration: 0.8 });
+    // 4. THE READING PAUSE
+    tl.to({}, { duration: 1 });
+
+    // 5. THE PARALLAX EXIT: Exactly matching index.html prototype
+    // Pushes the cards down and fades them out while the waitlist section smoothly overtakes it
+    let exitTween: gsap.core.Tween | undefined;
+    const waitlistEl = document.getElementById("waitlist");
+    if (waitlistEl && pinInnerRef.current) {
+      exitTween = gsap.to(pinInnerRef.current, {
+        y: "30vh",
+        opacity: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: waitlistEl,
+          start: "top bottom",
+          end: "top top",
+          scrub: true,
+        },
+      });
+    }
 
     const timer = setTimeout(() => {
       ScrollTrigger.refresh();
@@ -74,6 +89,7 @@ export default function Features() {
     return () => {
       clearTimeout(timer);
       tl.kill();
+      if (exitTween) exitTween.kill();
       ScrollTrigger.getAll().forEach((st) => {
         if (st.trigger === pinWrapperRef.current) st.kill();
       });

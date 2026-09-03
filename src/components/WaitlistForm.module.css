@@ -1,14 +1,14 @@
-/* 4. The Continuation Section: Screen-filling 120vh on desktop, well-proportioned moderation on mobile */
+/* 4. The Continuation Section: Screen-filling waitlist section that overtakes the card deck */
 .waitlistSection {
-  min-height: 120vh;
-  height: 120vh;
+  min-height: 114vh;
+  height: 114vh;
   width: 100%;
   background: linear-gradient(180deg, #F1F5FE 0%, #CDDDFE 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 15vh clamp(20px, 5vw, 40px);
+  padding: 13vh clamp(20px, 5vw, 40px);
   position: relative;
   z-index: 10;
   border-top-left-radius: 40px;
@@ -50,8 +50,7 @@
   line-height: 1.55;
   opacity: 0.9;
   margin-bottom: 48px;
-  max-width: 640px;
-  text-wrap: balance;
+  max-width: 720px;
 }
 
 .desktopBr {
@@ -69,6 +68,7 @@
   align-items: center;
 }
 
+/* Desktop Form Bar: Horizontal Pill Bar */
 .inputBar {
   width: 100%;
   max-width: 580px;
@@ -203,7 +203,7 @@
   max-width: 480px;
 }
 
-/* ── Mobile View: EXACT Reference Match to media_1788432772451.png & media_1788433321465.png ── */
+/* ── Mobile View: USER'S EXACT SPECIFIED MOBILE FORM STYLES ── */
 @media (max-width: 640px) {
   .desktopBr {
     display: none;
@@ -213,18 +213,17 @@
     display: inline;
   }
 
-  /* Well-proportioned moderate section height */
   .waitlistSection {
-    min-height: auto;
+    min-height: 95vh;
+    min-height: 95dvh;
     height: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 64px 20px 56px;
+    padding: 72px 20px 54px;
   }
 
-  /* 3-line heading from reference image */
   .heading {
     font-size: clamp(32px, 8.5vw, 38px);
     line-height: 1.1;
@@ -233,41 +232,39 @@
     max-width: 320px;
   }
 
-  /* Balanced body copy without orphan lines */
   .subheadline {
     font-size: 14px;
     line-height: 1.5;
     color: #111F2C;
-    max-width: 315px;
-    margin-bottom: 28px;
+    max-width: 320px;
+    margin-bottom: 32px;
     text-wrap: balance;
     opacity: 0.95;
   }
 
-  /* EXACT compact form card matching media_1788432772451.png */
+  /* User's Exact Mobile Form Style */
   .inputBar {
     flex-direction: column;
     background: #FFFFFF;
-    border-radius: 24px;
-    padding: 10px 10px 10px 10px;
-    box-shadow: 0 14px 40px rgba(87, 137, 235, 0.2), 0 2px 8px rgba(0, 0, 0, 0.04);
+    border-radius: clamp(20px, 5.35vw, 36px);
+    padding: clamp(18px, 4.7vw, 32px) clamp(9px, 2.45vw, 16px) clamp(8px, 2.15vw, 14px);
+    box-shadow: 0 24px 56px rgba(87, 137, 235, 0.24), 0 4px 14px rgba(255, 255, 255, 0.84) inset;
     border: 1px solid rgba(255, 255, 255, 0.95);
-    width: 100%;
-    max-width: 330px;
-    gap: 4px;
+    width: min(89.2vw, 560px);
+    max-width: none;
+    gap: clamp(22px, 5.8vw, 38px);
   }
 
   .inputBar:focus-within {
     box-shadow: 0 16px 45px rgba(87, 137, 235, 0.3), 0 0 0 3px rgba(87, 137, 235, 0.18);
   }
 
-  /* Sleek centered input with soft placeholder */
   .emailInput {
     width: 100%;
-    height: 38px;
+    height: clamp(35px, 9vw, 58px);
     background: transparent;
     padding: 0 12px;
-    font-size: 15px;
+    font-size: clamp(18px, 4.7vw, 25px);
     text-align: center;
     border: none;
     outline: none;
@@ -275,21 +272,26 @@
   }
 
   .emailInput::placeholder {
-    color: #7D8899;
-    font-size: 15px;
+    color: #8B9099;
+    font-size: clamp(18px, 4.7vw, 25px);
     text-align: center;
   }
 
-  /* Sleek blue pill button nested inside card */
   .submitButton {
     width: 100%;
-    height: 46px;
+    height: clamp(58px, 15.15vw, 98px);
     border-radius: 100px;
-    font-size: 15px;
+    font-size: clamp(19px, 5vw, 26px);
     font-weight: 500;
+    gap: clamp(10px, 2.8vw, 18px);
     justify-content: center;
-    background: linear-gradient(135deg, #5B8DF2 0%, #487EE6 100%);
+    background: linear-gradient(135deg, #6392EE 0%, #4E82E8 100%);
     box-shadow: 0 3px 12px rgba(87, 137, 235, 0.35);
     padding: 0 20px;
+  }
+
+  .arrowIcon {
+    width: clamp(22px, 5.8vw, 32px);
+    height: clamp(22px, 5.8vw, 32px);
   }
 }
