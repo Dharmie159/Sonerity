@@ -79,15 +79,18 @@ export default function Features() {
     if (!pinEl) return;
 
     // Pin the wheel stage on both desktop and mobile, driven by vertical page scroll
+    // Mobile: "top 10%" — pins after the header has naturally scrolled mostly off,
+    // with anticipatePin smoothing the pin/unpin transition to eliminate jumps.
+    // Desktop: "center center" for the established centered feel.
     const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
     const st = ScrollTrigger.create({
       trigger: pinEl,
-      start: "center center",
-      end: isMobile ? "+=180%" : "+=220%",
+      start: isMobile ? "top 10%" : "center center",
+      end: isMobile ? "+=160%" : "+=220%",
       pin: true,
       pinSpacing: true,
-      scrub: 0.5,
-      anticipatePin: 0,
+      scrub: isMobile ? 0.3 : 0.5,
+      anticipatePin: 1,
       onUpdate: (self) => {
         if (!isInteractingRef.current) {
           const cardProgress = Math.min(1, self.progress / 0.85);
