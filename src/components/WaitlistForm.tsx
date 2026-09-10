@@ -11,7 +11,9 @@ export default function WaitlistForm() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
-  const contentReveal = useScrollReveal<HTMLDivElement>({ threshold: 0.15 });
+  const headingReveal = useScrollReveal<HTMLHeadingElement>({ delay: 0 });
+  const subheadlineReveal = useScrollReveal<HTMLParagraphElement>({ delay: 120 });
+  const formReveal = useScrollReveal<HTMLDivElement>({ delay: 240 });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -75,19 +77,22 @@ export default function WaitlistForm() {
             </p>
           </div>
         ) : (
-          <div
-            ref={contentReveal.ref}
-            className={`${styles.formContainer} reveal ${contentReveal.isVisible ? "visible" : ""}`}
-          >
-            <h2 className={styles.heading}>
-              Audio QA shouldn’t
+          <div className={styles.formContainer}>
+            <h2
+              ref={headingReveal.ref}
+              className={`${styles.heading} reveal ${headingReveal.isVisible ? "visible" : ""}`}
+            >
+              Audio QA
               <br />
-              slow down your
-              <br className={styles.mobileBr} />
-              {" "}Dataset
+              Shouldn&apos;t <span className={styles.highlightBlue}>Slow Down</span>
+              <br />
+              Your Dataset
             </h2>
 
-            <p className={styles.subheadline}>
+            <p
+              ref={subheadlineReveal.ref}
+              className={`${styles.subheadline} reveal ${subheadlineReveal.isVisible ? "visible" : ""}`}
+            >
               We are building Sonerity for teams working with speech
               <br className={styles.desktopBr} />
               {" "}and voice data at scale. Join the waitlist to be among
@@ -95,7 +100,11 @@ export default function WaitlistForm() {
               {" "}the first to use it
             </p>
 
-            <form onSubmit={handleSubmit} className={styles.form} noValidate>
+            <div
+              ref={formReveal.ref}
+              className={`${styles.formWrapper} reveal ${formReveal.isVisible ? "visible" : ""}`}
+            >
+              <form onSubmit={handleSubmit} className={styles.form} noValidate>
               <div className={styles.inputBar}>
                 <input
                   type="email"
@@ -147,6 +156,7 @@ export default function WaitlistForm() {
                 </p>
               )}
             </form>
+            </div>
           </div>
         )}
       </div>

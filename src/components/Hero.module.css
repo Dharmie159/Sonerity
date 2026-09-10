@@ -154,8 +154,22 @@
   }
 
   .heroCanvas {
-    /* Accounts for taller navbar + ensures breathing room so headline never touches navbar */
-    padding-top: 100px;
+    /* Occupies ~80% of the mobile viewport with bottom 20% peek into next section */
+    min-height: 80dvh;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: clamp(110px, 14vh, 126px);
+    padding-bottom: 0;
+    box-sizing: border-box;
+  }
+
+  .contentContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
   }
 
   .headline {
@@ -163,7 +177,7 @@
     line-height: 1.15;
     letter-spacing: -0.035em;
     font-weight: 500;
-    margin-bottom: 14px;
+    margin-bottom: clamp(16px, 2.2vh, 20px);
   }
 
   .subheadline {
@@ -171,21 +185,26 @@
     line-height: 1.5;
     color: #4A5568;
     max-width: 325px;
-    margin: 0 auto 24px;
+    margin: 0 auto clamp(24px, 3.5vh, 32px);
   }
 
   .ctaWrapper {
-    margin-bottom: 28px;
+    margin-bottom: clamp(36px, 5vh, 48px);
   }
 
   .ctaButton {
-    padding: 12px 28px;
+    padding: 13px 30px;
     font-size: 14.5px;
   }
 
+  .cropFrameOuter {
+    margin-top: auto;
+    width: 100%;
+  }
+
   .cropViewport {
-    /* Exact ~50% crop of the image height on mobile */
-    height: 140px;
+    /* Richer 160px crop of the dashboard image on mobile */
+    height: 160px;
     overflow: hidden;
   }
 }
