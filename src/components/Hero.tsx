@@ -2,15 +2,9 @@
 
 import React from "react";
 import Image from "next/image";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
-  const headlineReveal = useScrollReveal<HTMLHeadingElement>({ delay: 0 });
-  const subheadlineReveal = useScrollReveal<HTMLParagraphElement>({ delay: 100 });
-  const ctaReveal = useScrollReveal<HTMLDivElement>({ delay: 200 });
-  const imageReveal = useScrollReveal<HTMLDivElement>({ delay: 300 });
-
   const handleScrollToWaitlist = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     const waitlistEl = document.getElementById("waitlist");
@@ -27,28 +21,19 @@ export default function Hero() {
     <section className={styles.heroSection}>
       <div className={styles.heroCanvas}>
         <div className={styles.contentContainer}>
-          <h1
-            ref={headlineReveal.ref}
-            className={`${styles.headline} reveal ${headlineReveal.isVisible ? "visible" : ""}`}
-          >
+          <h1 className={`${styles.headline} ${styles.animateHeadline}`}>
             Process Large-Scale
             <br className={styles.desktopBr} />
             {" "}Audio Datasets Faster
           </h1>
 
-          <p
-            ref={subheadlineReveal.ref}
-            className={`${styles.subheadline} reveal ${subheadlineReveal.isVisible ? "visible" : ""}`}
-          >
+          <p className={`${styles.subheadline} ${styles.animateSubheadline}`}>
             Sonerity brings automated audio quality analysis and human review into
             one workflow, helping teams QA thousands of recordings with less manual
             work
           </p>
 
-          <div
-            ref={ctaReveal.ref}
-            className={`${styles.ctaWrapper} reveal ${ctaReveal.isVisible ? "visible" : ""}`}
-          >
+          <div className={`${styles.ctaWrapper} ${styles.animateCta}`}>
             <a
               href="#waitlist"
               onClick={handleScrollToWaitlist}
@@ -76,10 +61,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div
-            ref={imageReveal.ref}
-            className={`${styles.cropFrameOuter} reveal ${imageReveal.isVisible ? "visible" : ""}`}
-          >
+          <div className={`${styles.cropFrameOuter} ${styles.animateImage}`}>
             <div className={styles.cropFrameInner}>
               <div className={styles.cropViewport}>
                 <Image

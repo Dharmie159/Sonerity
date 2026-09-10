@@ -226,14 +226,13 @@
   }
 
   .waitlistSection {
-    min-height: 95vh;
-    min-height: 95dvh;
+    min-height: 68dvh;
     height: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 72px 20px 54px;
+    padding: 48px 20px 40px;
   }
 
   .heading {
