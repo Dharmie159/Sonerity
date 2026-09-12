@@ -12,6 +12,13 @@ export const metadata: Metadata = {
   title: "Sonerity — Process Large-Scale Audio Datasets Faster",
   description:
     "Sonerity brings automated audio quality analysis and human review into one workflow, helping teams QA thousands of recordings with less manual work.",
+  alternates: {
+    canonical: "https://sonerity.com/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
