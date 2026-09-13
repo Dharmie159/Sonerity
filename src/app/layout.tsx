@@ -30,6 +30,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    google: "9e3wqQ7D_0Wpm5vdz0masdzHVxKLWbbLm-DOm8Y0MjE",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
