@@ -66,7 +66,7 @@ export default function Hero() {
               <div className={styles.cropViewport}>
                 <Image
                   src="/hero-screenshot.png"
-                  alt="Sonerity audio QA dashboard showing audio recordings dataset, SNR metrics, playback controls, and quality verdict options"
+                  alt="Sonerity automated audio QA tool dashboard showing speech dataset metrics, SNR analysis, and human review workflow"
                   width={1148}
                   height={646}
                   priority
